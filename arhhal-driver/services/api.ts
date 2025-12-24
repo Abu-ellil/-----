@@ -2,75 +2,57 @@ import { Order, OrderStatus, DriverStats, Message } from "../types";
 
 const BASE_URL = "https://chatapp-2exa.onrender.com/api";
 
-// Mock data for offline functionality
-const mockOrders: Order[] = [
-  {
-    id: "ORD-001",
-    customerName: "أحمد محمد",
-    customerPhone: "+966501234567",
-    customerNotes: "يرجى الاتصال قبل التوصيل",
-    storeName: "مطعم الرياض",
-    pickupLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "شارع الملك فهد، الرياض",
-    },
-    deliveryLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "حي العليا، الرياض",
-    },
-    items: ["وجبة كبيرة", "عصير برتقال"],
-    totalPrice: 45,
-    status: OrderStatus.PENDING,
-    createdAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
-    distance: "3.2 كم",
-  },
-  {
-    id: "ORD-002",
-    customerName: "فاطمة علي",
-    customerPhone: "+966507654321",
-    storeName: "كافيه ستاربكس",
-    pickupLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "مجمع الرياض بارك، الرياض",
-    },
-    deliveryLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "حي النخيل، الرياض",
-    },
-    items: ["لاتيه كبير", "كرواسون"],
-    totalPrice: 32,
-    status: OrderStatus.PENDING,
-    createdAt: new Date(Date.now() - 10 * 60 * 1000).toISOString(),
-    distance: "5.1 كم",
-  },
-  {
-    id: "ORD-003",
-    customerName: "محمد أحمد",
-    customerPhone: "+966509876543",
-    storeName: "متجر إلكترونيات",
-    pickupLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "شارع التحلية، الرياض",
-    },
-    deliveryLocation: {
-      lat: 24.7136,
-      lng: 46.6753,
-      address: "حي الملز، الرياض",
-    },
-    items: ["سماعات لاسلكية", "شاحن محمول"],
-    totalPrice: 280,
-    status: OrderStatus.PENDING,
-    createdAt: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
-    distance: "7.8 كم",
-  },
-];
+
 
 export const apiService = {
+  // Mock data for development
+  getMockOrders: (): Order[] => [
+    {
+      id: "order_001",
+      customerName: "أحمد محمد",
+      customerPhone: "+20123456789",
+      customerNotes: "يرجى الاتصال عند الوصول",
+      storeName: "مطعم الرياض",
+      pickupLocation: {
+        lat: 30.0444,
+        lng: 31.2357,
+        address: "مطعم الرياض، وسط البلد، القاهرة"
+      },
+      deliveryLocation: {
+        lat: 30.0500,
+        lng: 31.2400,
+        address: "شارع النيل، المعادي، القاهرة"
+      },
+      items: ["وجبة كاملة", "عصير برتقال"],
+      totalPrice: 45.50,
+      status: OrderStatus.PENDING,
+      createdAt: new Date().toISOString(),
+      distance: "3.2 كم"
+    },
+    {
+      id: "order_002",
+      customerName: "فاطمة علي",
+      customerPhone: "+20987654321",
+      customerNotes: "الطابق الثالث، باب أزرق",
+      storeName: "كافيه ستاربكس",
+      pickupLocation: {
+        lat: 30.0420,
+        lng: 31.2330,
+        address: "ستاربكس، مول مصر، القاهرة"
+      },
+      deliveryLocation: {
+        lat: 30.0480,
+        lng: 31.2380,
+        address: "فيلا 15، مدينة نصر، القاهرة"
+      },
+      items: ["لاتيه", "كرواسون", "عصير تفاح"],
+      totalPrice: 32.75,
+      status: OrderStatus.PENDING,
+      createdAt: new Date(Date.now() - 5 * 60 * 1000).toISOString(),
+      distance: "2.8 كم"
+    }
+  ],
+
   // جلب الطلبات المتاحة
   getAvailableOrders: async (): Promise<Order[]> => {
     try {
@@ -79,9 +61,9 @@ export const apiService = {
       const data = await response.json();
       return data || [];
     } catch (error) {
-      console.error("API Error:", error);
-      // Return mock data for offline functionality
-      return mockOrders;
+      console.warn("API unavailable, using mock data for development");
+      // Return mock data when server is unavailable
+      return apiService.getMockOrders();
     }
   },
 
@@ -129,12 +111,13 @@ export const apiService = {
         onlineTime: data.onlineTime ?? "0h",
       };
     } catch (error) {
-      console.error("API Error:", error);
+      console.warn("API unavailable, using mock data for development");
+      // Return mock data when server is unavailable
       return {
-        todayEarnings: 0,
-        completedOrders: 0,
-        rating: 5.0,
-        onlineTime: "0h",
+        todayEarnings: 185.50,
+        completedOrders: 12,
+        rating: 4.8,
+        onlineTime: "8h 30m",
       };
     }
   },

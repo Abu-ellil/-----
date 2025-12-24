@@ -194,7 +194,8 @@ const Profile: React.FC = () => {
       setLastVerificationDate(savedVerifDate);
       setIsVerifiedToday(savedVerifDate === today);
       setDailySelfie(savedSelfie);
-      setIsBiometricsEnabled(BiometricService.isBiometricsEnabled());
+      const biometricsEnabled = await BiometricService.isBiometricsEnabled();
+      setIsBiometricsEnabled(biometricsEnabled);
       if (savedSound) setSelectedSoundId(savedSound);
       if (savedNotifSettings) setNotifSettings(JSON.parse(savedNotifSettings));
 

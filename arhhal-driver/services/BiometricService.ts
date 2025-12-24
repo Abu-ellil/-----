@@ -1,11 +1,12 @@
 
 import { Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const BiometricService = {
   // التحقق من توفر الحساسات الحيوية في الجهاز
   isSupported: async (): Promise<boolean> => {
     // محاكاة التحقق من العتاد
-    return true; 
+    return true;
   },
 
   // إجراء عملية التحقق (بصمة إصبع أو وجه)
@@ -36,13 +37,22 @@ export const BiometricService = {
   },
 
   // حفظ حالة التفعيل في التخزين المحلي
-  setBiometricsEnabled: (enabled: boolean) => {
-    localStorage.setItem('biometrics_enabled', JSON.stringify(enabled));
+  setBiometricsEnabled: async (enabled: boolean) => {
+    try {
+      await AsyncStorage.setItem('biometrics_enabled', JSON.stringify(enabled));
+    } catch (error) {
+      console.error('Error saving biometrics setting:', error);
+    }
   },
 
   // جلب حالة التفعيل
-  isBiometricsEnabled: (): boolean => {
-    const val = localStorage.getItem('biometrics_enabled');
-    return val ? JSON.parse(val) : false;
+  isBiometricsEnabled: async (): Promise<boolean> => {
+    try {
+      const val = await AsyncStorage.getItem('biometrics_enabled');
+      return val ? JSON.parse(val) : false;
+    } catch (error) {
+      console.error('Error reading biometrics setting:', error);
+      return false;
+    }
   }
 };

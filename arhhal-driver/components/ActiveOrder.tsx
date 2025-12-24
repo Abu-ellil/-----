@@ -810,7 +810,7 @@ const ActiveOrder: React.FC<ActiveOrderProps> = ({
           <View style={styles.customerInfo}>
             <Text style={styles.customerName}>{order.customerName}</Text>
             <Text style={styles.storeDetail}>
-              {order.storeName} • {order.totalPrice} ر.س
+              {order.storeName} • {order.totalPrice} جنيه مصري
             </Text>
           </View>
           <View style={styles.contactRow}>

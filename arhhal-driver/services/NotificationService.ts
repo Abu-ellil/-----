@@ -1,36 +1,29 @@
 
 import { Order } from '../types';
+import { Alert, Platform } from 'react-native';
 
 export const NotificationService = {
   requestPermission: async (): Promise<boolean> => {
-    if (!('Notification' in window)) {
-      console.warn('This browser does not support desktop notifications');
-      return false;
-    }
-
-    if (Notification.permission === 'granted') return true;
-
-    const permission = await Notification.requestPermission();
-    return permission === 'granted';
+    // In React Native, push notification permissions are handled differently
+    // For now, we'll always return true and handle notifications via in-app alerts
+    return true;
   },
 
   showNewOrderNotification: (order: Order, onAccept: (id: string) => void) => {
-    if (Notification.permission !== 'granted') return;
-
-    const notification = new Notification('طلب جديد متاح! 📦', {
-      body: `مطعم: ${order.storeName}\nالوجهة: ${order.deliveryLocation.address}\nالقيمة: ${order.totalPrice} ر.س`,
-      icon: 'https://cdn-icons-png.flaticon.com/512/709/709790.png', // أيقونة توصيل
-      tag: order.id,
-      requireInteraction: true,
-      dir: 'rtl',
-      lang: 'ar'
-    });
-
-    notification.onclick = (e) => {
-      e.preventDefault();
-      window.focus();
-      onAccept(order.id);
-      notification.close();
-    };
+    Alert.alert(
+      'طلب جديد متاح! 📦',
+      `مطعم: ${order.storeName}\nالوجهة: ${order.deliveryLocation.address}\nالقيمة: ${order.totalPrice} ر.س`,
+      [
+        {
+          text: 'تجاهل',
+          style: 'cancel',
+        },
+        {
+          text: 'قبول الطلب',
+          onPress: () => onAccept(order.id),
+        },
+      ],
+      { cancelable: true }
+    );
   }
 };

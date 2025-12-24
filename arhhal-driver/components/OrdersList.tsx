@@ -310,8 +310,8 @@ const OrdersList: React.FC<OrdersListProps> = ({ orders, onAccept, activeOrderId
                   </View>
                   <View style={styles.priceContainer}>
                     <Text style={styles.priceText}>{order.totalPrice}</Text>
-                    <Text style={styles.currency}>ر.س</Text>
-                  </View>
+                    <Text style={styles.currency}>جنيه مصري</Text>
+                </View>
                 </View>
 
                 <View style={styles.badgesContainer}>
@@ -470,7 +470,7 @@ const OrdersList: React.FC<OrdersListProps> = ({ orders, onAccept, activeOrderId
                 </View>
                 <View style={styles.priceSummary}>
                   <Text style={styles.priceLabel}>الإجمالي المستحق</Text>
-                  <Text style={styles.priceValue}>{selectedOrder.totalPrice} ر.س</Text>
+                  <Text style={styles.priceValue}>{selectedOrder.totalPrice} جنيه مصري</Text>
                 </View>
               </ScrollView>
             )}

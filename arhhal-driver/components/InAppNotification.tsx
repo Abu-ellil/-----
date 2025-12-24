@@ -1,14 +1,15 @@
 
 import React, { useEffect, useRef } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  TouchableOpacity, 
-  Animated, 
-  Dimensions, 
-  Platform 
+import {
+  StyleSheet,
+  View,
+  Text,
+  TouchableOpacity,
+  Animated,
+  Dimensions,
+  Platform
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ShoppingBag, MapPin, Zap, X, Check } from 'lucide-react-native';
 import { Order } from '../types';
 
@@ -36,8 +37,16 @@ const InAppNotification: React.FC<InAppNotificationProps> = ({ order, onAccept, 
   useEffect(() => {
     if (order) {
       // تشغيل نغمة التنبيه المختارة من قبل السائق
-      const preferredSound = localStorage.getItem('preferred_alert_sound') || 'classic';
-      playNotificationSound(preferredSound);
+      const getPreferredSound = async () => {
+        try {
+          const preferredSound = await AsyncStorage.getItem('preferred_alert_sound') || 'classic';
+          playNotificationSound(preferredSound);
+        } catch (error) {
+          console.error('Error getting preferred sound:', error);
+          playNotificationSound('classic');
+        }
+      };
+      getPreferredSound();
 
       // أنميشن الدخول
       Animated.parallel([
@@ -143,7 +152,7 @@ const InAppNotification: React.FC<InAppNotificationProps> = ({ order, onAccept, 
           </View>
           <View style={styles.priceContainer}>
             <Text style={styles.price}>{order.totalPrice}</Text>
-            <Text style={styles.currency}>ر.س</Text>
+            <Text style={styles.currency}>جنيه مصري</Text>
           </View>
         </View>
 
