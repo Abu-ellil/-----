@@ -1,0 +1,130 @@
+{
+  "apiSchemas": {
+    "enums": {
+      "OrderStatus": {
+        "PENDING": "PENDING",
+        "ACCEPTED": "ACCEPTED",
+        "PICKED_UP": "PICKED_UP",
+        "DELIVERED": "DELIVERED",
+        "CANCELLED": "CANCELLED"
+      }
+    },
+    "types": {
+      "Location": {
+        "lat": "number",
+        "lng": "number",
+        "address": "string"
+      },
+      "Order": {
+        "id": "string",
+        "customerName": "string",
+        "customerPhone": "string (optional)",
+        "customerNotes": "string (optional)",
+        "storeName": "string",
+        "pickupLocation": "Location",
+        "deliveryLocation": "Location",
+        "items": "string[]",
+        "totalPrice": "number",
+        "status": "OrderStatus",
+        "createdAt": "string",
+        "distance": "string (optional)"
+      },
+      "DriverStats": {
+        "todayEarnings": "number",
+        "completedOrders": "number",
+        "rating": "number",
+        "onlineTime": "string"
+      },
+      "Message": {
+        "id": "string",
+        "sender": "'driver' | 'customer' | 'system' | 'ai'",
+        "text": "string",
+        "timestamp": "string"
+      }
+    },
+    "endpoints": {
+      "getAvailableOrders": {
+        "method": "GET",
+        "url": "/orders/available",
+        "response": "Order[]"
+      },
+      "acceptOrder": {
+        "method": "POST",
+        "url": "/orders/{orderId}/accept",
+        "body": {
+          "driverId": "string"
+        },
+        "response": "boolean"
+      },
+      "updateOrderStatus": {
+        "method": "PATCH",
+        "url": "/orders/{orderId}/status",
+        "body": {
+          "status": "OrderStatus"
+        },
+        "response": "boolean"
+      },
+      "getDriverStats": {
+        "method": "GET",
+        "url": "/drivers/{driverId}/stats",
+        "response": "DriverStats"
+      },
+      "getMessages": {
+        "method": "GET",
+        "url": "/orders/{orderId}/messages",
+        "response": "Message[]"
+      },
+      "sendMessage": {
+        "method": "POST",
+        "url": "/orders/{orderId}/messages",
+        "body": {
+          "text": "string",
+          "sender": "'driver' | 'customer'",
+          "timestamp": "string"
+        },
+        "response": "boolean"
+      }
+    },
+    "sampleData": {
+      "Location": {
+        "lat": 30.0444,
+        "lng": 31.2357,
+        "address": "123 Main St, Cairo, Egypt"
+      },
+      "Order": {
+        "id": "order_123",
+        "customerName": "John Doe",
+        "customerPhone": "+20123456789",
+        "customerNotes": "Please call when arriving",
+        "storeName": "Restaurant ABC",
+        "pickupLocation": {
+          "lat": 30.0444,
+          "lng": 31.2357,
+          "address": "Restaurant ABC, Downtown Cairo"
+        },
+        "deliveryLocation": {
+          "lat": 30.0500,
+          "lng": 31.2400,
+          "address": "Customer Address, Cairo"
+        },
+        "items": ["Pizza Margherita", "Coke"],
+        "totalPrice": 25.50,
+        "status": "PENDING",
+        "createdAt": "2025-01-24T10:30:00Z",
+        "distance": "2.5 km"
+      },
+      "DriverStats": {
+        "todayEarnings": 150.75,
+        "completedOrders": 8,
+        "rating": 4.8,
+        "onlineTime": "6h 30m"
+      },
+      "Message": {
+        "id": "msg_456",
+        "sender": "customer",
+        "text": "Please hurry, I'm waiting",
+        "timestamp": "2025-01-24T11:15:00Z"
+      }
+    }
+  }
+}

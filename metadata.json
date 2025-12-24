@@ -1,0 +1,9 @@
+{
+  "name": "أرحال - تطبيق السائق",
+  "description": "تطبيق توصيل محلي للسائقين مبني بتقنية React Native Expo مع دعم كامل للغة العربية والذكاء الاصطناعي.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
